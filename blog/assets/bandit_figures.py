@@ -105,7 +105,8 @@ fig.suptitle("The dilemma: pure exploration and pure exploitation both fail",
              fontsize=14, color=TXT, y=1.02)
 fig.tight_layout(); fig.savefig(f"{OUT}/bandit_fig2_dilemma.png", bbox_inches="tight"); plt.close(fig)
 
-# FIG 3 — head-to-head (optimistic init Q0=1, paper-faithful) -> note in subtitle
+# FIG 3 — head-to-head (optimistic init Q0=1 as in Kuleshov & Precup; eps=0.1 and tau=0.05 are their
+#         sigma=1 values, not tuned for sigma=0.1) -> note in subtitle
 eh = ev("e1", algo="epsilon", eps=0.10, init=1.0); sh = ev("s1", algo="softmax", tau=0.05, init=1.0)
 uc = ev("u", algo="ucb1", init=1.0)
 fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.4))
